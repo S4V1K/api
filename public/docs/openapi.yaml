@@ -1,0 +1,920 @@
+openapi: 3.0.3
+info:
+  title: 'Laravel API Documentation'
+  description: ''
+  version: 1.0.0
+servers:
+  -
+    url: 'http://localhost'
+tags:
+  -
+    name: Endpoints
+    description: ''
+  -
+    name: 'admin endpoints for managing categories'
+    description: ''
+  -
+    name: 'editor endopoints for editing posts'
+    description: ''
+paths:
+  /api/user:
+    get:
+      summary: ''
+      operationId: getApiUser
+      description: ''
+      parameters: []
+      responses:
+        401:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: Unauthenticated.
+                properties:
+                  message:
+                    type: string
+                    example: Unauthenticated.
+      tags:
+        - Endpoints
+      security: []
+  /api/v1/category:
+    get:
+      summary: 'GET category'
+      operationId: gETCategory
+      description: 'Shows all available categories that are "active".'
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      name: 'Maxime minus.'
+                      description: 'Vel minus sit veritatis porro. Pariatur ratione suscipit nobis et minus et accusantium.'
+                      slug: maxime-minus
+                  links:
+                    first: 'http://127.0.0.1:8000/api/v1/category?page=1'
+                    last: 'http://127.0.0.1:8000/api/v1/category?page=1'
+                    prev: null
+                    next: null
+                  meta:
+                    current_page: 1
+                    from: 1
+                    last_page: 1
+                    links:
+                      -
+                        url: null
+                        label: '&laquo; Previous'
+                        page: null
+                        active: false
+                      -
+                        url: 'http://127.0.0.1:8000/api/v1/category?page=1'
+                        label: '1'
+                        page: 1
+                        active: true
+                      -
+                        url: null
+                        label: 'Next &raquo;'
+                        page: null
+                        active: false
+                    path: 'http://127.0.0.1:8000/api/v1/category'
+                    per_page: 15
+                    to: 1
+                    total: 1
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        name: 'Maxime minus.'
+                        description: 'Vel minus sit veritatis porro. Pariatur ratione suscipit nobis et minus et accusantium.'
+                        slug: maxime-minus
+                    items:
+                      type: object
+                      properties:
+                        name:
+                          type: string
+                          example: 'Maxime minus.'
+                        description:
+                          type: string
+                          example: 'Vel minus sit veritatis porro. Pariatur ratione suscipit nobis et minus et accusantium.'
+                        slug:
+                          type: string
+                          example: maxime-minus
+                  links:
+                    type: object
+                    properties:
+                      first:
+                        type: string
+                        example: 'http://127.0.0.1:8000/api/v1/category?page=1'
+                      last:
+                        type: string
+                        example: 'http://127.0.0.1:8000/api/v1/category?page=1'
+                      prev:
+                        type: string
+                        example: null
+                        nullable: true
+                      next:
+                        type: string
+                        example: null
+                        nullable: true
+                  meta:
+                    type: object
+                    properties:
+                      current_page:
+                        type: integer
+                        example: 1
+                      from:
+                        type: integer
+                        example: 1
+                      last_page:
+                        type: integer
+                        example: 1
+                      links:
+                        type: array
+                        example:
+                          -
+                            url: null
+                            label: '&laquo; Previous'
+                            page: null
+                            active: false
+                          -
+                            url: 'http://127.0.0.1:8000/api/v1/category?page=1'
+                            label: '1'
+                            page: 1
+                            active: true
+                          -
+                            url: null
+                            label: 'Next &raquo;'
+                            page: null
+                            active: false
+                        items:
+                          type: object
+                          properties:
+                            url:
+                              type: string
+                              example: null
+                              nullable: true
+                            label:
+                              type: string
+                              example: '&laquo; Previous'
+                            page:
+                              type: string
+                              example: null
+                              nullable: true
+                            active:
+                              type: boolean
+                              example: false
+                      path:
+                        type: string
+                        example: 'http://127.0.0.1:8000/api/v1/category'
+                      per_page:
+                        type: integer
+                        example: 15
+                      to:
+                        type: integer
+                        example: 1
+                      total:
+                        type: integer
+                        example: 1
+      tags:
+        - Endpoints
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+                sortOrder:
+                  type: string
+                  description: ''
+                  example: asc
+                  enum:
+                    - asc
+                    - desc
+      security: []
+  '/api/v1/category/{category_slug}/posts':
+    get:
+      summary: 'GET post'
+      operationId: gETPost
+      description: "Shows posts in categories. If the category is inactive and not admin or\neditor then shows 403 error. Can filter by username, post title,\npost text and sort by them"
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    -
+                      slug: fugiat-vitae-error
+                      title: 'Fugiat vitae error.'
+                      text: 'Fuga temporibus veniam est voluptate beatae fugit adipisci. Repellendus ut at perferendis facere.'
+                      created_by: user
+                      created_at: '2026-05-18T07:45:56.000000Z'
+                    -
+                      slug: eos-vero-rem
+                      title: 'Eos vero rem.'
+                      text: 'Et repellendus aut maiores dolores. Velit ut quidem ducimus ipsum.'
+                      created_by: user
+                      created_at: '2026-05-18T07:45:56.000000Z'
+                    -
+                      slug: placeat-dolor-quae
+                      title: 'Placeat dolor quae.'
+                      text: 'Aut fuga illum est iusto rerum neque. Est est at qui ullam dolor ut fugiat.'
+                      created_by: user
+                      created_at: '2026-05-18T07:45:56.000000Z'
+                    -
+                      slug: adipisci-voluptatem
+                      title: 'Adipisci voluptatem.'
+                      text: 'Aut ea vel molestias blanditiis enim sint. Temporibus ad et repellendus necessitatibus aut.'
+                      created_by: user
+                      created_at: '2026-05-18T07:45:56.000000Z'
+                    -
+                      slug: error-nemo-nemo
+                      title: 'Error nemo nemo.'
+                      text: 'Laboriosam voluptas magnam sunt occaecati. Est voluptatem cum id incidunt quo rerum animi.'
+                      created_by: user
+                      created_at: '2026-05-18T07:45:56.000000Z'
+                    -
+                      slug: ipsam-perspiciatis
+                      title: 'Ipsam perspiciatis.'
+                      text: 'Suscipit hic ducimus at fugit omnis commodi animi quia. Quis aperiam facilis culpa perferendis.'
+                      created_by: user
+                      created_at: '2026-05-18T07:45:56.000000Z'
+                    -
+                      slug: nulla-aut-totam
+                      title: 'Nulla aut totam.'
+                      text: 'Velit officia aut commodi vitae natus maxime. Eos ut a neque et.'
+                      created_by: user
+                      created_at: '2026-05-18T07:45:56.000000Z'
+                    -
+                      slug: repellendus
+                      title: Repellendus.
+                      text: 'Dicta veritatis earum id a nulla quod. Exercitationem sed autem quibusdam sint earum.'
+                      created_by: user
+                      created_at: '2026-05-18T07:45:56.000000Z'
+                    -
+                      slug: dolor-commodi-et-ad
+                      title: 'Dolor commodi et ad.'
+                      text: 'Doloremque rerum ut officiis eaque alias quia. Nostrum nihil provident tempora veritatis et ea aut.'
+                      created_by: user
+                      created_at: '2026-05-18T07:45:56.000000Z'
+                    -
+                      slug: voluptatem
+                      title: Voluptatem.
+                      text: 'Est qui ut sunt atque. Fugiat quam similique consequatur similique.'
+                      created_by: user
+                      created_at: '2026-05-18T07:45:56.000000Z'
+                  links:
+                    first: 'http://127.0.0.1:8000/api/v1/category/maxime-minus/posts?page=1'
+                    last: 'http://127.0.0.1:8000/api/v1/category/maxime-minus/posts?page=1'
+                    prev: null
+                    next: null
+                  meta:
+                    current_page: 1
+                    from: 1
+                    last_page: 1
+                    links:
+                      -
+                        url: null
+                        label: '&laquo; Previous'
+                        page: null
+                        active: false
+                      -
+                        url: 'http://127.0.0.1:8000/api/v1/category/maxime-minus/posts?page=1'
+                        label: '1'
+                        page: 1
+                        active: true
+                      -
+                        url: null
+                        label: 'Next &raquo;'
+                        page: null
+                        active: false
+                    path: 'http://127.0.0.1:8000/api/v1/category/maxime-minus/posts'
+                    per_page: 15
+                    to: 10
+                    total: 10
+                properties:
+                  data:
+                    type: array
+                    example:
+                      -
+                        slug: fugiat-vitae-error
+                        title: 'Fugiat vitae error.'
+                        text: 'Fuga temporibus veniam est voluptate beatae fugit adipisci. Repellendus ut at perferendis facere.'
+                        created_by: user
+                        created_at: '2026-05-18T07:45:56.000000Z'
+                      -
+                        slug: eos-vero-rem
+                        title: 'Eos vero rem.'
+                        text: 'Et repellendus aut maiores dolores. Velit ut quidem ducimus ipsum.'
+                        created_by: user
+                        created_at: '2026-05-18T07:45:56.000000Z'
+                      -
+                        slug: placeat-dolor-quae
+                        title: 'Placeat dolor quae.'
+                        text: 'Aut fuga illum est iusto rerum neque. Est est at qui ullam dolor ut fugiat.'
+                        created_by: user
+                        created_at: '2026-05-18T07:45:56.000000Z'
+                      -
+                        slug: adipisci-voluptatem
+                        title: 'Adipisci voluptatem.'
+                        text: 'Aut ea vel molestias blanditiis enim sint. Temporibus ad et repellendus necessitatibus aut.'
+                        created_by: user
+                        created_at: '2026-05-18T07:45:56.000000Z'
+                      -
+                        slug: error-nemo-nemo
+                        title: 'Error nemo nemo.'
+                        text: 'Laboriosam voluptas magnam sunt occaecati. Est voluptatem cum id incidunt quo rerum animi.'
+                        created_by: user
+                        created_at: '2026-05-18T07:45:56.000000Z'
+                      -
+                        slug: ipsam-perspiciatis
+                        title: 'Ipsam perspiciatis.'
+                        text: 'Suscipit hic ducimus at fugit omnis commodi animi quia. Quis aperiam facilis culpa perferendis.'
+                        created_by: user
+                        created_at: '2026-05-18T07:45:56.000000Z'
+                      -
+                        slug: nulla-aut-totam
+                        title: 'Nulla aut totam.'
+                        text: 'Velit officia aut commodi vitae natus maxime. Eos ut a neque et.'
+                        created_by: user
+                        created_at: '2026-05-18T07:45:56.000000Z'
+                      -
+                        slug: repellendus
+                        title: Repellendus.
+                        text: 'Dicta veritatis earum id a nulla quod. Exercitationem sed autem quibusdam sint earum.'
+                        created_by: user
+                        created_at: '2026-05-18T07:45:56.000000Z'
+                      -
+                        slug: dolor-commodi-et-ad
+                        title: 'Dolor commodi et ad.'
+                        text: 'Doloremque rerum ut officiis eaque alias quia. Nostrum nihil provident tempora veritatis et ea aut.'
+                        created_by: user
+                        created_at: '2026-05-18T07:45:56.000000Z'
+                      -
+                        slug: voluptatem
+                        title: Voluptatem.
+                        text: 'Est qui ut sunt atque. Fugiat quam similique consequatur similique.'
+                        created_by: user
+                        created_at: '2026-05-18T07:45:56.000000Z'
+                    items:
+                      type: object
+                      properties:
+                        slug:
+                          type: string
+                          example: fugiat-vitae-error
+                        title:
+                          type: string
+                          example: 'Fugiat vitae error.'
+                        text:
+                          type: string
+                          example: 'Fuga temporibus veniam est voluptate beatae fugit adipisci. Repellendus ut at perferendis facere.'
+                        created_by:
+                          type: string
+                          example: user
+                        created_at:
+                          type: string
+                          example: '2026-05-18T07:45:56.000000Z'
+                  links:
+                    type: object
+                    properties:
+                      first:
+                        type: string
+                        example: 'http://127.0.0.1:8000/api/v1/category/maxime-minus/posts?page=1'
+                      last:
+                        type: string
+                        example: 'http://127.0.0.1:8000/api/v1/category/maxime-minus/posts?page=1'
+                      prev:
+                        type: string
+                        example: null
+                        nullable: true
+                      next:
+                        type: string
+                        example: null
+                        nullable: true
+                  meta:
+                    type: object
+                    properties:
+                      current_page:
+                        type: integer
+                        example: 1
+                      from:
+                        type: integer
+                        example: 1
+                      last_page:
+                        type: integer
+                        example: 1
+                      links:
+                        type: array
+                        example:
+                          -
+                            url: null
+                            label: '&laquo; Previous'
+                            page: null
+                            active: false
+                          -
+                            url: 'http://127.0.0.1:8000/api/v1/category/maxime-minus/posts?page=1'
+                            label: '1'
+                            page: 1
+                            active: true
+                          -
+                            url: null
+                            label: 'Next &raquo;'
+                            page: null
+                            active: false
+                        items:
+                          type: object
+                          properties:
+                            url:
+                              type: string
+                              example: null
+                              nullable: true
+                            label:
+                              type: string
+                              example: '&laquo; Previous'
+                            page:
+                              type: string
+                              example: null
+                              nullable: true
+                            active:
+                              type: boolean
+                              example: false
+                      path:
+                        type: string
+                        example: 'http://127.0.0.1:8000/api/v1/category/maxime-minus/posts'
+                      per_page:
+                        type: integer
+                        example: 15
+                      to:
+                        type: integer
+                        example: 10
+                      total:
+                        type: integer
+                        example: 10
+        403:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'This category is inactive'
+                properties:
+                  message:
+                    type: string
+                    example: 'This category is inactive'
+      tags:
+        - Endpoints
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+                username:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: 'n'
+                sortBy:
+                  type: string
+                  description: ''
+                  example: title
+                  enum:
+                    - title
+                    - text
+                sortOrder:
+                  type: string
+                  description: ''
+                  example: desc
+                  enum:
+                    - asc
+                    - desc
+      security: []
+    parameters:
+      -
+        in: path
+        name: category_slug
+        description: 'The slug of the category.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/category/{category_slug}/posts/{post_slug}/comments':
+    get:
+      summary: 'GET comments'
+      operationId: gETComments
+      description: "returns all comments for a certain post. If category is inactive and\nuse doesn't have admin or editor rights then it shows error 403"
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  data:
+                    text: text
+                    created_by: Maxine1423
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      text:
+                        type: string
+                        example: text
+                      created_by:
+                        type: string
+                        example: Maxine1423
+        403:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'this category is inactive'
+                properties:
+                  message:
+                    type: string
+                    example: 'this category is inactive'
+      tags:
+        - Endpoints
+      security: []
+    post:
+      summary: 'POST comments'
+      operationId: pOSTComments
+      description: "creates a new comment for a certain post. If the category is inactive\nreturns 403"
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example: {  }
+                properties: {  }
+        403:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'This category is inactive'
+                properties:
+                  message:
+                    type: string
+                    example: 'This category is inactive'
+        422:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example: {  }
+                properties: {  }
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                text:
+                  type: string
+                  description: ''
+                  example: architecto
+              required:
+                - text
+    parameters:
+      -
+        in: path
+        name: category_slug
+        description: 'The slug of the category.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: post_slug
+        description: 'The slug of the post.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /api/v1/login:
+    post:
+      summary: 'POST login'
+      operationId: pOSTLogin
+      description: 'authenticates user and returns 422 if the try is unsuccessful'
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: 'shows a welcoming message and a token'
+        422:
+          description: ''
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: '{"error" => "The provied credentials are incorrect"}'
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nickname:
+                  type: string
+                  description: ''
+                  example: architecto
+                password:
+                  type: string
+                  description: ''
+                  example: '|]|{+-'
+              required:
+                - nickname
+                - password
+      security: []
+  /api/v1/admin/category:
+    post:
+      summary: 'POST category'
+      operationId: pOSTCategory
+      description: 'Creates a new category'
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: 'shows the new category'
+      tags:
+        - 'admin endpoints for managing categories'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                active:
+                  type: boolean
+                  description: ''
+                  example: false
+                name:
+                  type: string
+                  description: ''
+                  example: architecto
+                description:
+                  type: string
+                  description: ''
+                  example: 'Eius et animi quos velit et.'
+              required:
+                - name
+                - description
+  '/api/v1/admin/category/{category_slug}':
+    put:
+      summary: 'PUT category'
+      operationId: pUTCategory
+      description: 'Updates already existing category'
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example: {  }
+                properties: {  }
+        422:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example: {  }
+                properties: {  }
+      tags:
+        - 'admin endpoints for managing categories'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                active:
+                  type: boolean
+                  description: ''
+                  example: true
+                name:
+                  type: string
+                  description: ''
+                  example: architecto
+                description:
+                  type: string
+                  description: ''
+                  example: 'Eius et animi quos velit et.'
+              required:
+                - name
+                - description
+    delete:
+      summary: 'DELETE category'
+      operationId: dELETECategory
+      description: 'Deletes already existing category'
+      parameters: []
+      responses: {  }
+      tags:
+        - 'admin endpoints for managing categories'
+    parameters:
+      -
+        in: path
+        name: category_slug
+        description: 'The slug of the category.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/editor/category/{category_slug}/posts':
+    post:
+      summary: 'POST post'
+      operationId: pOSTPost
+      description: "Create a new post. Can only be one by admin and editor, the rest can not\ncreate new posts. Admin can create even in inactive category"
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: 'shows the new post'
+        403:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  message: 'this category is inactive'
+                properties:
+                  message:
+                    type: string
+                    example: 'this category is inactive'
+      tags:
+        - 'editor endopoints for editing posts'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  description: ''
+                  example: architecto
+                text:
+                  type: string
+                  description: ''
+                  example: architecto
+              required:
+                - title
+                - text
+    parameters:
+      -
+        in: path
+        name: category_slug
+        description: 'The slug of the category.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/api/v1/editor/category/{category_slug}/posts/{post_slug}':
+    put:
+      summary: 'PUT post'
+      operationId: pUTPost
+      description: "Updates already existing post. Can only be updated if it is created by\nuser of if the user is admin."
+      parameters: []
+      responses:
+        201:
+          description: ''
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: 'shows the updated post'
+        403:
+          description: ''
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: 'shows error if wrong user or not admin'
+      tags:
+        - 'editor endopoints for editing posts'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: b
+                username:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: 'n'
+                sortBy:
+                  type: string
+                  description: ''
+                  example: text
+                  enum:
+                    - title
+                    - text
+                sortOrder:
+                  type: string
+                  description: ''
+                  example: asc
+                  enum:
+                    - asc
+                    - desc
+    delete:
+      summary: 'DELETE post'
+      operationId: dELETEPost
+      description: "Deletes existing post. Can only be deleted if it is created by user or\nif the user is admin."
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example: {  }
+                properties: {  }
+        403:
+          description: ''
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: 'shows error if wrong user or not admin'
+      tags:
+        - 'editor endopoints for editing posts'
+    parameters:
+      -
+        in: path
+        name: category_slug
+        description: 'The slug of the category.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: post_slug
+        description: 'The slug of the post.'
+        example: 1
+        required: true
+        schema:
+          type: integer

@@ -1,0 +1,611 @@
+{
+    "variable": [
+        {
+            "id": "baseUrl",
+            "key": "baseUrl",
+            "type": "string",
+            "name": "string",
+            "value": "http:\/\/localhost"
+        }
+    ],
+    "info": {
+        "name": "Laravel API Documentation",
+        "_postman_id": "9fdac3ec-8053-46bf-b9f4-a303b4f0256e",
+        "description": "",
+        "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
+    },
+    "item": [
+        {
+            "name": "Endpoints",
+            "description": "",
+            "item": [
+                {
+                    "name": "GET api\/user",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/user",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/user"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "cache-control",
+                                    "value": "no-cache, private"
+                                },
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "access-control-allow-origin",
+                                    "value": "*"
+                                }
+                            ],
+                            "code": 401,
+                            "body": "{\"message\":\"Unauthenticated.\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "GET category",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/category",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/category"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"title\":\"b\",\"sortOrder\":\"asc\"}"
+                        },
+                        "description": "Shows all available categories that are \"active\".",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":[{\"name\":\"Maxime minus.\",\"description\":\"Vel minus sit veritatis porro. Pariatur ratione suscipit nobis et minus et accusantium.\",\"slug\":\"maxime-minus\"}],\"links\":{\"first\":\"http:\\\/\\\/127.0.0.1:8000\\\/api\\\/v1\\\/category?page=1\",\"last\":\"http:\\\/\\\/127.0.0.1:8000\\\/api\\\/v1\\\/category?page=1\",\"prev\":null,\"next\":null},\"meta\":{\"current_page\":1,\"from\":1,\"last_page\":1,\"links\":[{\"url\":null,\"label\":\"&laquo; Previous\",\"page\":null,\"active\":false},{\"url\":\"http:\\\/\\\/127.0.0.1:8000\\\/api\\\/v1\\\/category?page=1\",\"label\":\"1\",\"page\":1,\"active\":true},{\"url\":null,\"label\":\"Next &raquo;\",\"page\":null,\"active\":false}],\"path\":\"http:\\\/\\\/127.0.0.1:8000\\\/api\\\/v1\\\/category\",\"per_page\":15,\"to\":1,\"total\":1}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "GET post",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/category\/:category_slug\/posts",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/category\/:category_slug\/posts",
+                            "variable": [
+                                {
+                                    "id": "category_slug",
+                                    "key": "category_slug",
+                                    "value": "1",
+                                    "description": "The slug of the category."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"title\":\"b\",\"username\":\"n\",\"sortBy\":\"title\",\"sortOrder\":\"desc\"}"
+                        },
+                        "description": "Shows posts in categories. If the category is inactive and not admin or\neditor then shows 403 error. Can filter by username, post title,\npost text and sort by them",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":[{\"slug\":\"fugiat-vitae-error\",\"title\":\"Fugiat vitae error.\",\"text\":\"Fuga temporibus veniam est voluptate beatae fugit adipisci. Repellendus ut at perferendis facere.\",\"created_by\":\"user\",\"created_at\":\"2026-05-18T07:45:56.000000Z\"},{\"slug\":\"eos-vero-rem\",\"title\":\"Eos vero rem.\",\"text\":\"Et repellendus aut maiores dolores. Velit ut quidem ducimus ipsum.\",\"created_by\":\"user\",\"created_at\":\"2026-05-18T07:45:56.000000Z\"},{\"slug\":\"placeat-dolor-quae\",\"title\":\"Placeat dolor quae.\",\"text\":\"Aut fuga illum est iusto rerum neque. Est est at qui ullam dolor ut fugiat.\",\"created_by\":\"user\",\"created_at\":\"2026-05-18T07:45:56.000000Z\"},{\"slug\":\"adipisci-voluptatem\",\"title\":\"Adipisci voluptatem.\",\"text\":\"Aut ea vel molestias blanditiis enim sint. Temporibus ad et repellendus necessitatibus aut.\",\"created_by\":\"user\",\"created_at\":\"2026-05-18T07:45:56.000000Z\"},{\"slug\":\"error-nemo-nemo\",\"title\":\"Error nemo nemo.\",\"text\":\"Laboriosam voluptas magnam sunt occaecati. Est voluptatem cum id incidunt quo rerum animi.\",\"created_by\":\"user\",\"created_at\":\"2026-05-18T07:45:56.000000Z\"},{\"slug\":\"ipsam-perspiciatis\",\"title\":\"Ipsam perspiciatis.\",\"text\":\"Suscipit hic ducimus at fugit omnis commodi animi quia. Quis aperiam facilis culpa perferendis.\",\"created_by\":\"user\",\"created_at\":\"2026-05-18T07:45:56.000000Z\"},{\"slug\":\"nulla-aut-totam\",\"title\":\"Nulla aut totam.\",\"text\":\"Velit officia aut commodi vitae natus maxime. Eos ut a neque et.\",\"created_by\":\"user\",\"created_at\":\"2026-05-18T07:45:56.000000Z\"},{\"slug\":\"repellendus\",\"title\":\"Repellendus.\",\"text\":\"Dicta veritatis earum id a nulla quod. Exercitationem sed autem quibusdam sint earum.\",\"created_by\":\"user\",\"created_at\":\"2026-05-18T07:45:56.000000Z\"},{\"slug\":\"dolor-commodi-et-ad\",\"title\":\"Dolor commodi et ad.\",\"text\":\"Doloremque rerum ut officiis eaque alias quia. Nostrum nihil provident tempora veritatis et ea aut.\",\"created_by\":\"user\",\"created_at\":\"2026-05-18T07:45:56.000000Z\"},{\"slug\":\"voluptatem\",\"title\":\"Voluptatem.\",\"text\":\"Est qui ut sunt atque. Fugiat quam similique consequatur similique.\",\"created_by\":\"user\",\"created_at\":\"2026-05-18T07:45:56.000000Z\"}],\"links\":{\"first\":\"http:\\\/\\\/127.0.0.1:8000\\\/api\\\/v1\\\/category\\\/maxime-minus\\\/posts?page=1\",\"last\":\"http:\\\/\\\/127.0.0.1:8000\\\/api\\\/v1\\\/category\\\/maxime-minus\\\/posts?page=1\",\"prev\":null,\"next\":null},\"meta\":{\"current_page\":1,\"from\":1,\"last_page\":1,\"links\":[{\"url\":null,\"label\":\"&laquo; Previous\",\"page\":null,\"active\":false},{\"url\":\"http:\\\/\\\/127.0.0.1:8000\\\/api\\\/v1\\\/category\\\/maxime-minus\\\/posts?page=1\",\"label\":\"1\",\"page\":1,\"active\":true},{\"url\":null,\"label\":\"Next &raquo;\",\"page\":null,\"active\":false}],\"path\":\"http:\\\/\\\/127.0.0.1:8000\\\/api\\\/v1\\\/category\\\/maxime-minus\\\/posts\",\"per_page\":15,\"to\":10,\"total\":10}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "{\"message\": \"This category is inactive\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "GET comments",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/category\/:category_slug\/posts\/:post_slug\/comments",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/category\/:category_slug\/posts\/:post_slug\/comments",
+                            "variable": [
+                                {
+                                    "id": "category_slug",
+                                    "key": "category_slug",
+                                    "value": "1",
+                                    "description": "The slug of the category."
+                                },
+                                {
+                                    "id": "post_slug",
+                                    "key": "post_slug",
+                                    "value": "1",
+                                    "description": "The slug of the post."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "returns all comments for a certain post. If category is inactive and\nuse doesn't have admin or editor rights then it shows error 403",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"data\":{\"text\": \"text\", \"created_by\": \"Maxine1423\"}}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "{\"message\": \"this category is inactive\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "POST comments",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/category\/:category_slug\/posts\/:post_slug\/comments",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/category\/:category_slug\/posts\/:post_slug\/comments",
+                            "variable": [
+                                {
+                                    "id": "category_slug",
+                                    "key": "category_slug",
+                                    "value": "1",
+                                    "description": "The slug of the category."
+                                },
+                                {
+                                    "id": "post_slug",
+                                    "key": "post_slug",
+                                    "value": "1",
+                                    "description": "The slug of the post."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"text\":\"architecto\"}"
+                        },
+                        "description": "creates a new comment for a certain post. If the category is inactive\nreturns 403"
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "{\"message\": \"This category is inactive\"}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "POST login",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/login",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/login"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"nickname\":\"architecto\",\"password\":\"|]|{+-\"}"
+                        },
+                        "description": "authenticates user and returns 422 if the try is unsuccessful",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "shows a welcoming message and a token",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"error\" => \"The provied credentials are incorrect\"}",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "admin endpoints for managing categories",
+            "description": "",
+            "item": [
+                {
+                    "name": "POST category",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/category",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/category"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"active\":false,\"name\":\"architecto\",\"description\":\"Eius et animi quos velit et.\"}"
+                        },
+                        "description": "Creates a new category"
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "shows the new category",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "PUT category",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/category\/:category_slug",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/category\/:category_slug",
+                            "variable": [
+                                {
+                                    "id": "category_slug",
+                                    "key": "category_slug",
+                                    "value": "1",
+                                    "description": "The slug of the category."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"active\":true,\"name\":\"architecto\",\"description\":\"Eius et animi quos velit et.\"}"
+                        },
+                        "description": "Updates already existing category"
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "{}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "DELETE category",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/admin\/category\/:category_slug",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/admin\/category\/:category_slug",
+                            "variable": [
+                                {
+                                    "id": "category_slug",
+                                    "key": "category_slug",
+                                    "value": "1",
+                                    "description": "The slug of the category."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Deletes already existing category"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "editor endopoints for editing posts",
+            "description": "",
+            "item": [
+                {
+                    "name": "POST post",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/editor\/category\/:category_slug\/posts",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/editor\/category\/:category_slug\/posts",
+                            "variable": [
+                                {
+                                    "id": "category_slug",
+                                    "key": "category_slug",
+                                    "value": "1",
+                                    "description": "The slug of the category."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"title\":\"architecto\",\"text\":\"architecto\"}"
+                        },
+                        "description": "Create a new post. Can only be one by admin and editor, the rest can not\ncreate new posts. Admin can create even in inactive category"
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "shows the new post",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "{\"message\": \"this category is inactive\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "PUT post",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/editor\/category\/:category_slug\/posts\/:post_slug",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/editor\/category\/:category_slug\/posts\/:post_slug",
+                            "variable": [
+                                {
+                                    "id": "category_slug",
+                                    "key": "category_slug",
+                                    "value": "1",
+                                    "description": "The slug of the category."
+                                },
+                                {
+                                    "id": "post_slug",
+                                    "key": "post_slug",
+                                    "value": "1",
+                                    "description": "The slug of the post."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"title\":\"b\",\"username\":\"n\",\"sortBy\":\"text\",\"sortOrder\":\"asc\"}"
+                        },
+                        "description": "Updates already existing post. Can only be updated if it is created by\nuser of if the user is admin."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 201,
+                            "body": "shows the updated post",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "shows error if wrong user or not admin",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "DELETE post",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/v1\/editor\/category\/:category_slug\/posts\/:post_slug",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/v1\/editor\/category\/:category_slug\/posts\/:post_slug",
+                            "variable": [
+                                {
+                                    "id": "category_slug",
+                                    "key": "category_slug",
+                                    "value": "1",
+                                    "description": "The slug of the category."
+                                },
+                                {
+                                    "id": "post_slug",
+                                    "key": "post_slug",
+                                    "value": "1",
+                                    "description": "The slug of the post."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Deletes existing post. Can only be deleted if it is created by user or\nif the user is admin."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{}",
+                            "name": ""
+                        },
+                        {
+                            "header": [],
+                            "code": 403,
+                            "body": "shows error if wrong user or not admin",
+                            "name": ""
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "auth": {
+        "type": "noauth"
+    }
+}
